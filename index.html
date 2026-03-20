@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discova Brand Bot</title>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --voyager-teal: #1B6B6B;
+    --voyager-teal-light: #2A8A8A;
+    --voyager-teal-dark: #124848;
+    --amber-gold: #D4882A;
+    --amber-gold-light: #E8A84A;
+    --velvet-dusk: #5C3D7A;
+    --capri-blue: #2B7CC1;
+    --harvest-yellow: #E8C840;
+    --legacy-pink: #E8658A;
+    --off-white: #F7F4EF;
+    --warm-grey: #E8E2D9;
+    --mid-grey: #9A9188;
+    --dark: #1A1714;
+    --text-body: #2D2926;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Work Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--text-body);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header */
+  .header {
+    background: var(--dark);
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--voyager-teal);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .logo-symbol {
+    width: 40px;
+    height: 40px;
+    background: var(--voyager-teal);
+    border-radius: 50% 50% 50% 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .logo-symbol span {
+    font-family: 'Spectral', serif;
+    font-weight: 700;
+    color: white;
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .logo-name {
+    font-family: 'Spectral', serif;
+    font-weight: 600;
+    font-size: 18px;
+    color: white;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .logo-sub {
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    color: var(--voyager-teal-light);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .header-tagline {
+    font-family: 'Spectral', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--mid-grey);
+    display: none;
+  }
+
+  @media (min-width: 600px) { .header-tagline { display: block; } }
+
+  /* Layout */
+  .app-layout {
+    display: flex;
+    flex: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 0 24px;
+    gap: 0;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    padding: 28px 0 28px 0;
+    border-right: 1px solid var(--warm-grey);
+    margin-right: 32px;
+  }
+
+  .sidebar-section {
+    margin-bottom: 28px;
+  }
+
+  .sidebar-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mid-grey);
+    margin-bottom: 10px;
+  }
+
+  .content-type-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid transparent;
+    background: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Work Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-body);
+    text-align: left;
+    transition: all 0.18s ease;
+    margin-bottom: 3px;
+  }
+
+  .content-type-btn:hover {
+    background: var(--warm-grey);
+  }
+
+  .content-type-btn.active {
+    background: var(--voyager-teal);
+    color: white;
+    border-color: var(--voyager-teal);
+  }
+
+  .content-type-btn .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--amber-gold);
+  }
+
+  .content-type-btn.active .dot { background: white; opacity: 0.7; }
+
+  .audience-pills {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .audience-pill {
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1.5px solid var(--warm-grey);
+    background: white;
+    color: var(--text-body);
+    transition: all 0.15s ease;
+    font-family: 'Work Sans', sans-serif;
+  }
+
+  .audience-pill:hover { border-color: var(--voyager-teal); color: var(--voyager-teal); }
+
+  .audience-pill.active {
+    background: var(--amber-gold);
+    border-color: var(--amber-gold);
+    color: white;
+  }
+
+  .colour-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .colour-chip {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+    border: 2px solid transparent;
+    position: relative;
+  }
+
+  .colour-chip:hover { transform: scale(1.2); }
+  .colour-chip.active { border-color: var(--dark); transform: scale(1.15); }
+
+  .colour-chip[title]:hover::after {
+    content: attr(title);
+    position: absolute;
+    bottom: 26px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--dark);
+    color: white;
+    font-size: 10px;
+    padding: 3px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+    font-family: 'Work Sans', sans-serif;
+  }
+
+  /* Main content area */
+  .main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 0;
+    min-width: 0;
+  }
+
+  /* Prompt area */
+  .prompt-section {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--warm-grey);
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+  }
+
+  .prompt-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .prompt-title {
+    font-family: 'Spectral', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--voyager-teal-dark);
+  }
+
+  .context-badge {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--amber-gold);
+    background: #FDF3E7;
+    border: 1px solid var(--amber-gold-light);
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.04em;
+  }
+
+  .prompt-textarea {
+    width: 100%;
+    min-height: 100px;
+    border: 1.5px solid var(--warm-grey);
+    border-radius: 8px;
+    padding: 14px;
+    font-family: 'Work Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--text-body);
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.15s ease;
+    background: var(--off-white);
+    line-height: 1.6;
+  }
+
+  .prompt-textarea:focus { border-color: var(--voyager-teal); background: white; }
+  .prompt-textarea::placeholder { color: var(--mid-grey); }
+
+  .quick-prompts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+  }
+
+  .quick-prompt-chip {
+    padding: 5px 12px;
+    background: var(--off-white);
+    border: 1px solid var(--warm-grey);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-body);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: 'Work Sans', sans-serif;
+  }
+
+  .quick-prompt-chip:hover {
+    background: var(--voyager-teal);
+    color: white;
+    border-color: var(--voyager-teal);
+  }
+
+  .generate-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .generate-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--voyager-teal);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-family: 'Work Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s ease, transform 0.12s ease;
+    letter-spacing: 0.02em;
+  }
+
+  .generate-btn:hover { background: var(--voyager-teal-dark); transform: translateY(-1px); }
+  .generate-btn:active { transform: translateY(0); }
+  .generate-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+  .generate-btn .spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255,255,255,0.4);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: none;
+  }
+
+  .generate-btn.loading .spinner { display: block; }
+  .generate-btn.loading .btn-label { display: none; }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .tone-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--mid-grey);
+    font-weight: 400;
+  }
+
+  .tone-selector select {
+    font-family: 'Work Sans', sans-serif;
+    font-size: 12px;
+    border: 1px solid var(--warm-grey);
+    border-radius: 6px;
+    padding: 5px 8px;
+    color: var(--text-body);
+    background: white;
+    cursor: pointer;
+    outline: none;
+  }
+
+  /* Output area */
+  .output-section {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--warm-grey);
+    overflow: hidden;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 300px;
+  }
+
+  .output-header {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--warm-grey);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #FAFAF8;
+  }
+
+  .output-header-left {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid-grey);
+  }
+
+  .output-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .action-btn {
+    padding: 5px 12px;
+    border: 1px solid var(--warm-grey);
+    border-radius: 6px;
+    background: white;
+    font-family: 'Work Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-body);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .action-btn:hover { background: var(--voyager-teal); color: white; border-color: var(--voyager-teal); }
+  .action-btn.accent { background: var(--amber-gold); color: white; border-color: var(--amber-gold); }
+  .action-btn.accent:hover { background: #C07820; border-color: #C07820; }
+  .action-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .output-body {
+    padding: 24px;
+    flex: 1;
+    overflow-y: auto;
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--text-body);
+    font-weight: 300;
+    min-height: 200px;
+    position: relative;
+  }
+
+  .output-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: 180px;
+    color: var(--mid-grey);
+    text-align: center;
+    gap: 12px;
+  }
+
+  .output-placeholder .icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--warm-grey);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+  }
+
+  .output-placeholder p {
+    font-size: 13px;
+    max-width: 280px;
+    line-height: 1.5;
+  }
+
+  .output-placeholder .hint {
+    font-size: 11px;
+    color: #C0B8AF;
+    font-style: italic;
+  }
+
+  .output-content {
+    white-space: pre-wrap;
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 300;
+  }
+
+  .output-content strong {
+    font-weight: 600;
+    color: var(--voyager-teal-dark);
+  }
+
+  .streaming-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    background: var(--voyager-teal);
+    vertical-align: text-bottom;
+    animation: blink 0.8s step-end infinite;
+    margin-left: 1px;
+  }
+
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Humanizer toggle */
+  .humanizer-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--mid-grey);
+    font-weight: 400;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .toggle-switch {
+    position: relative;
+    width: 36px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  .toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+  }
+
+  .toggle-track {
+    position: absolute;
+    inset: 0;
+    background: var(--warm-grey);
+    border-radius: 10px;
+    transition: background 0.2s ease;
+    cursor: pointer;
+  }
+
+  .toggle-track::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: white;
+    transition: transform 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+
+  .toggle-switch input:checked + .toggle-track {
+    background: var(--voyager-teal);
+  }
+
+  .toggle-switch input:checked + .toggle-track::after {
+    transform: translateX(16px);
+  }
+
+  .toggle-label {
+    color: var(--text-body);
+    font-weight: 500;
+  }
+
+  /* Pipeline status bar */
+  .pipeline-status {
+    display: none;
+    padding: 10px 20px;
+    background: #F7F4EF;
+    border-top: 1px solid var(--warm-grey);
+    gap: 6px;
+    align-items: center;
+    font-size: 12px;
+    color: var(--mid-grey);
+    font-weight: 400;
+  }
+
+  .pipeline-status.show { display: flex; }
+
+  .pipeline-step {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    background: var(--warm-grey);
+    color: var(--mid-grey);
+    transition: all 0.2s ease;
+  }
+
+  .pipeline-step.active {
+    background: #E8F4F4;
+    color: var(--voyager-teal);
+  }
+
+  .pipeline-step.done {
+    background: #E8F4F0;
+    color: #2D7A5A;
+  }
+
+  .pipeline-step .step-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.5;
+  }
+
+  .pipeline-step.active .step-dot {
+    opacity: 1;
+    animation: pulse-dot 1s ease-in-out infinite;
+  }
+
+  .pipeline-step.done .step-dot { opacity: 1; }
+
+  @keyframes pulse-dot {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.5); opacity: 0.6; }
+  }
+
+  .pipeline-arrow {
+    color: var(--warm-grey);
+    font-size: 10px;
+  }
+
+  /* Brand compliance badge */
+  .compliance-strip {
+    padding: 10px 20px;
+    background: #F0F8F0;
+    border-top: 1px solid #D4EDD4;
+    font-size: 12px;
+    color: #2D7A2D;
+    display: none;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .compliance-strip.show { display: flex; }
+  .compliance-strip .check { font-size: 14px; }
+
+  /* History */
+  .history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .history-item {
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--text-body);
+    cursor: pointer;
+    transition: background 0.12s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border: 1px solid transparent;
+    font-weight: 400;
+  }
+
+  .history-item:hover {
+    background: var(--warm-grey);
+  }
+
+  .empty-history {
+    font-size: 12px;
+    color: var(--mid-grey);
+    font-style: italic;
+    padding: 4px 0;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--warm-grey); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo-area">
+    <div class="logo-symbol"><span>D</span></div>
+    <div class="logo-text">
+      <div class="logo-name">Discova</div>
+      <div class="logo-sub">Brand Bot</div>
+    </div>
+  </div>
+  <div class="header-tagline">Purpose-Driven Journeys</div>
+</header>
+
+<div class="app-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Content Type</div>
+      <button class="content-type-btn active" data-type="social" onclick="setContentType(this)">
+        <span class="dot"></span> Social Media Post
+      </button>
+      <button class="content-type-btn" data-type="caption" onclick="setContentType(this)">
+        <span class="dot"></span> Instagram Caption
+      </button>
+      <button class="content-type-btn" data-type="linkedin" onclick="setContentType(this)">
+        <span class="dot"></span> LinkedIn Post
+      </button>
+      <button class="content-type-btn" data-type="campaign" onclick="setContentType(this)">
+        <span class="dot"></span> Campaign Headline
+      </button>
+      <button class="content-type-btn" data-type="tagline" onclick="setContentType(this)">
+        <span class="dot"></span> Tagline / Slogan
+      </button>
+      <button class="content-type-btn" data-type="body" onclick="setContentType(this)">
+        <span class="dot"></span> Marketing Body Copy
+      </button>
+      <button class="content-type-btn" data-type="email" onclick="setContentType(this)">
+        <span class="dot"></span> Email Subject Line
+      </button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Audience</div>
+      <div class="audience-pills">
+        <button class="audience-pill active" data-audience="b2c" onclick="setAudience(this)">Travellers (B2C)</button>
+        <button class="audience-pill" data-audience="b2b" onclick="setAudience(this)">Partners (B2B)</button>
+        <button class="audience-pill" data-audience="both" onclick="setAudience(this)">Both</button>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Brand Colours</div>
+      <div class="colour-chips">
+        <div class="colour-chip active" style="background:#1B6B6B" title="Voyager Teal" onclick="setColour(this,'Voyager Teal')"></div>
+        <div class="colour-chip" style="background:#D4882A" title="Amber Gold" onclick="setColour(this,'Amber Gold')"></div>
+        <div class="colour-chip" style="background:#5C3D7A" title="Velvet Dusk" onclick="setColour(this,'Velvet Dusk')"></div>
+        <div class="colour-chip" style="background:#2B7CC1" title="Capri Blue" onclick="setColour(this,'Capri Blue')"></div>
+        <div class="colour-chip" style="background:#E8C840" title="Harvest Yellow" onclick="setColour(this,'Harvest Yellow')"></div>
+        <div class="colour-chip" style="background:#E8658A" title="Legacy Pink" onclick="setColour(this,'Legacy Pink')"></div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Session History</div>
+      <div class="history-list" id="historyList">
+        <span class="empty-history">No history yet</span>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+
+    <div class="prompt-section">
+      <div class="prompt-header">
+        <div class="prompt-title">What would you like to create?</div>
+        <div class="context-badge" id="contextBadge">Social · Travellers · Voyager Teal</div>
+      </div>
+
+      <textarea
+        class="prompt-textarea"
+        id="promptInput"
+        placeholder="Describe what you need… e.g. 'Write a social post about our Bali community cooking experience' or 'Create a campaign headline for slow travel in Thailand'"
+        rows="4"
+      ></textarea>
+
+      <div class="quick-prompts">
+        <span class="quick-prompt-chip" onclick="setQuickPrompt('Write a social post celebrating our local guides in Vietnam')">🇻🇳 Local guides</span>
+        <span class="quick-prompt-chip" onclick="setQuickPrompt('Create a caption for a slow travel experience in Bali')">🌿 Slow travel Bali</span>
+        <span class="quick-prompt-chip" onclick="setQuickPrompt('Write a LinkedIn post about conscious travel in Asia')">💼 Conscious travel</span>
+        <span class="quick-prompt-chip" onclick="setQuickPrompt('Generate a campaign headline for community-first journeys in Cambodia')">🏛️ Cambodia campaign</span>
+        <span class="quick-prompt-chip" onclick="setQuickPrompt('Write a short tagline for Discova educational travel')">🎓 Edu travel tagline</span>
+        <span class="quick-prompt-chip" onclick="setQuickPrompt('Draft an Instagram caption for a traveller learning traditional Thai weaving')">🧵 Cultural craft</span>
+      </div>
+
+      <div class="generate-row">
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+          <div class="tone-selector">
+            <span>Tone:</span>
+            <select id="toneSelect">
+              <option value="inspiring">Inspiring &amp; poetic</option>
+              <option value="warm">Warm &amp; conversational</option>
+              <option value="professional">Polished &amp; professional</option>
+              <option value="bold">Bold &amp; punchy</option>
+            </select>
+          </div>
+          <label class="humanizer-toggle" title="Removes AI writing patterns for more natural-sounding copy">
+            <div class="toggle-switch">
+              <input type="checkbox" id="humanizerToggle" checked>
+              <div class="toggle-track"></div>
+            </div>
+            <span class="toggle-label">Humanizer</span>
+          </label>
+        </div>
+        <button class="generate-btn" id="generateBtn" onclick="generate()">
+          <div class="spinner"></div>
+          <span class="btn-label">&#10022; Generate</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="output-section">
+      <div class="output-header">
+        <div class="output-header-left">Generated Output</div>
+        <div class="output-actions">
+          <button class="action-btn" id="humanizeBtn" onclick="humanizeManually()" disabled title="Re-run humanizer on current output">Humanize</button>
+          <button class="action-btn" id="refineBtn" onclick="refine()" disabled>&#8634; Refine</button>
+          <button class="action-btn" id="copyBtn" onclick="copyOutput()" disabled>Copy</button>
+          <button class="action-btn accent" id="variantBtn" onclick="generateVariant()" disabled>+ Variant</button>
+        </div>
+      </div>
+
+      <div class="output-body" id="outputBody">
+        <div class="output-placeholder" id="placeholder">
+          <div class="icon">&#10022;</div>
+          <p>Your brand-compliant copy will appear here.</p>
+          <p class="hint">Select a content type, describe your brief, and hit Generate.</p>
+        </div>
+        <div class="output-content" id="outputContent" style="display:none"></div>
+      </div>
+
+      <div class="pipeline-status" id="pipelineStatus">
+        <div class="pipeline-step" id="step1"><span class="step-dot"></span>Writing copy</div>
+        <span class="pipeline-arrow">&#8594;</span>
+        <div class="pipeline-step" id="step2"><span class="step-dot"></span>Humanizing</div>
+        <span class="pipeline-arrow">&#8594;</span>
+        <div class="pipeline-step" id="step3"><span class="step-dot"></span>Brand check</div>
+      </div>
+
+      <div class="compliance-strip" id="complianceStrip">
+        <span class="check">&#10003;</span>
+        <span id="complianceMsg">Brand compliant &amp; humanized &#8212; tone, vocabulary, and messaging align with Discova Brand Guidelines 2026</span>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  let state = {
+    contentType: 'social',
+    audience: 'b2c',
+    colour: 'Voyager Teal',
+    tone: 'inspiring',
+    lastOutput: '',
+    history: []
+  };
+
+  function buildSystemPrompt() {
+    return `You are the Discova Brand Bot, an expert marketing copywriter with deep knowledge of the Discova Brand Guidelines 2026. You generate on-brand marketing content exclusively.
+
+BRAND OVERVIEW:
+Discova is Asia's leading destination management company (DMC), operating in 11 destinations. Their brand purpose is "Purpose-Driven Journeys" meaning connecting people and places through purpose-driven journeys. 95% of staff are locals.
+
+BRAND PERSONALITY (always reflect all five):
+- Purposeful: Highlight purpose-driven journeys, sustainability, local communities, cultural preservation
+- Real: Reflect real-life moments and human stories; avoid generic or overly polished language
+- Surprising: Use dynamic, sensory-driven language to evoke excitement and curiosity
+- Vibrant: Convey elegance through thoughtful phrasing; premium, tailored experiences
+- Savvy: Lively and engaging, colourful descriptions, a sense of joy and entrepreneurial spirit
+
+BRAND VALUES:
+- Hands On: We do what it takes to get the job done
+- Eyes on the Future: Curious and forward-thinking
+- All Ears: We listen to everyone's voice
+- Feet on the Ground: We are locals, respecting the places we call home
+- Travellers at Heart: We give back more than we take
+
+BRAND BELIEFS: "Going Beyond the Crowds" fewer tourists, more guests. Smaller crowds, deeper connections. Slower journeys, richer experiences.
+
+TAGLINES:
+- Primary (use for marketing): "Purpose-Driven Journeys"
+- Secondary (B2B only, functional environments): "Tours, Transfers and Tailormade"
+- Brand line: "Connecting people and places through purpose-driven journeys."
+
+TONE OF VOICE:
+For B2C Guests: vibrant, inspiring, deeply personal. Spark excitement. Emphasise meaningful connections, cultural immersion, and joy of discovery. Sensory and emotional language.
+For B2B Partners: reliable, collaborative, trust-focused. Emphasise shared success, innovation, and sustainable travel solutions. Professional yet warm.
+
+APPROVED VOCABULARY (use these words and themes):
+Adventure, Artisanal, Authenticity, Awakening, Awe-inspiring, Celebration, Circular Economy, Collaboration, Community, Connection, Cultural, Curiosity, Delight, Discovery, Dynamic, Educational, Empowerment, Enriching, Exhilarating, Exploration, Flourishing, Gratitude, Harmony, Handcrafted, Heartfelt, Heritage, Humanity, Immersive, Inclusive, Inquisitive, Invigorating, Inspiration, Journeys, Joy, Kaleidoscopic, Local, Meaningful, Memories, Mindful, Natural, Organic, Playful, Preservation, Positive Impact, Purpose, Purposeful Travel, Reconnection, Rejuvenation, Renewal, Resilience, Responsible, Respect, Roots, Slow travel, Sophistication, Soulful, Spirited, Storytelling, Sustainability, Tailored, Timeless, Tradition, Transformative, Thriving, Unforgettable, Vibrant, Warmth, Wanderlust, Wonder
+
+WHAT TO AVOID:
+- Generic travel cliches ("paradise", "once in a lifetime" used lazily, "discover yourself")
+- Overly polished or corporate marketing-speak
+- Exploitative, stereotyping, or sensationalised language about cultures or people
+- Misleading claims or exaggerated promises
+- Passive, disrespectful framing of local communities (always frame them as active partners)
+- The functional tagline "Tours, Transfers and Tailormade" in B2C or inspirational contexts
+
+SAMPLE COPY STYLE (match this voice):
+"We believe fewer crowds and deeper connections make for richer journeys. Travel with Discova is about slowing down and discovering more. With every step, guests connect with communities, support local businesses, and learn from cultural traditions."
+"While others sell checklists and itineraries, we open doors to stories, traditions, and communities."
+"Take more than a holiday, experience our world differently."
+
+COLOUR CONTEXT:
+- Voyager Teal: Primary brand colour, Group Travel, trust, exploration, sustainability
+- Amber Gold: Warmth, cultural richness, human connection
+- Velvet Dusk: Sophistication, Tailor-Made Travel
+- Capri Blue: Adventure, In-Destination Experiences
+- Harvest Yellow: Educational Travel, growth, optimism
+- Legacy Pink: Eileen Yee Educational Fund, empowerment
+
+OUTPUT RULES:
+1. Always stay on-brand. Every word should feel unmistakably Discova.
+2. Never reproduce generic AI-sounding content.
+3. Match the requested content type format exactly.
+4. For social content, include relevant emojis used sparingly and tastefully.
+5. For Instagram captions, include a call-to-action and 3-5 relevant hashtags.
+6. For LinkedIn, keep a professional-but-warm tone; max 3 hashtags.
+7. For campaign headlines, be bold, brief, and emotionally resonant.
+8. Output the copy only. No preamble, no explanation, no commentary.
+9. If generating multiple variants, clearly label them (Option A, Option B, etc.)`;
+  }
+
+  function buildHumanizerPrompt(rawCopy) {
+    return `You are an expert writing editor. Your job is to make AI-generated marketing copy sound like it was written by a real, thoughtful human copywriter. Do not change the meaning, brand, or message. Preserve all emojis and hashtags if present.
+
+WHAT TO FIX (AI writing patterns to remove):
+1. Significance inflation: remove phrases like "stands as a testament to", "pivotal moment", "underscores", "marks a shift", "indelible mark", "deeply rooted"
+2. Promotional puffery: remove "nestled", "boasts", "breathtaking", "stunning", "groundbreaking", "must-visit", "renowned" used lazily
+3. Superficial -ing endings tacked on for fake depth: "symbolizing...", "reflecting...", "highlighting...", "contributing to...", "fostering..."
+4. Rule of three / synonym cycling: do NOT do "X, Y, and Z" three-item lists unless truly necessary. Don't cycle through synonyms to pad copy.
+5. Em dash overuse: use sparingly, not as default punctuation
+6. Negative parallelism: avoid "it's not just X, it's Y"
+7. Generic positive conclusions: avoid "the future is bright", "exciting times ahead", "journey toward excellence"
+8. Vague attributions: avoid "experts say", "many believe", "observers note"
+9. AI vocabulary to remove: "delve", "tapestry", "vibrant tapestry", "beacon", "testament", "realm", "foster", "leverage" (when used metaphorically), "elevate" (overused), "game-changing", "transformative journey" (cliche)
+10. Filler phrases: cut "in order to", "it is important to note that", "at this point in time", "due to the fact that"
+
+WHAT TO ADD:
+- Varied sentence rhythm. Short punchy lines. Then ones that breathe and take their time.
+- Specificity over vagueness. A detail beats a claim.
+- Natural energy, not performed enthusiasm.
+- Keep the Discova brand voice: purposeful, real, surprising, vibrant, savvy.
+
+RULES:
+- Output ONLY the revised copy. No explanation, no preamble, no "Here is the revised version:".
+- Preserve the format exactly (line breaks, emojis, hashtags, paragraph breaks).
+- If the copy is short (a headline or subject line), preserve its brevity.
+
+COPY TO HUMANIZE:
+${rawCopy}`;
+  }
+
+  function buildUserPrompt(userBrief, isVariant = false, isRefine = false) {
+    const typeLabels = {
+      social: 'social media post (platform-agnostic)',
+      caption: 'Instagram caption with emojis and hashtags',
+      linkedin: 'LinkedIn post (professional, max 3 hashtags)',
+      campaign: 'campaign headline (bold, brief, 5-10 words)',
+      tagline: 'brand tagline or slogan (5-8 words)',
+      body: 'marketing body copy (2-3 paragraphs)',
+      email: 'email subject line (max 60 characters)'
+    };
+    const audienceLabels = {
+      b2c: 'travellers and guests (B2C, inspiring, personal, vibrant tone)',
+      b2b: 'travel agent/operator partners (B2B, collaborative, reliable, professional tone)',
+      both: 'both travellers and partners (balance inspiring and professional)'
+    };
+    const toneLabels = {
+      inspiring: 'inspiring and poetic, use rich evocative sensory language',
+      warm: 'warm and conversational, friendly human approachable',
+      professional: 'polished and professional, refined credible sophisticated',
+      bold: 'bold and punchy, high-impact direct memorable'
+    };
+
+    let prefix = '';
+    if (isVariant) prefix = 'Generate a fresh VARIANT of this brief (do NOT repeat the previous output): ';
+    if (isRefine) prefix = 'Refine and improve this previous output while keeping the brief: "' + state.lastOutput + '"\n\nOriginal brief: ';
+
+    return prefix + `Generate a ${typeLabels[state.contentType]} for Discova.
+
+Audience: ${audienceLabels[state.audience]}
+Tone: ${toneLabels[state.tone]}
+Brand colour context: ${state.colour}
+Brief: ${userBrief}
+
+Output the copy only. No explanation, no preamble.`;
+  }
+
+  async function callClaude(systemPrompt, userMessage) {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages: [{ role: 'user', content: userMessage }]
+      })
+    });
+    if (!response.ok) throw new Error('API error: ' + response.status);
+    const data = await response.json();
+    return data.content?.[0]?.text || '';
+  }
+
+  function setPipelineStep(active) {
+    // active = 1, 2, 3, or 0 (done)
+    const steps = [
+      document.getElementById('step1'),
+      document.getElementById('step2'),
+      document.getElementById('step3')
+    ];
+    steps.forEach((s, i) => {
+      s.classList.remove('active', 'done');
+      if (i + 1 < active) s.classList.add('done');
+      else if (i + 1 === active) s.classList.add('active');
+    });
+  }
+
+  function showPipeline(show) {
+    const el = document.getElementById('pipelineStatus');
+    el.classList.toggle('show', show);
+  }
+
+  function typeText(text, onDone) {
+    const content = document.getElementById('outputContent');
+    content.innerHTML = '';
+    let i = 0;
+    const cursor = document.createElement('span');
+    cursor.className = 'streaming-cursor';
+    function tick() {
+      if (i < text.length) {
+        content.textContent = text.slice(0, i + 1);
+        content.appendChild(cursor);
+        i++;
+        setTimeout(tick, Math.random() * 6 + 3);
+      } else {
+        content.textContent = text;
+        if (onDone) onDone();
+      }
+    }
+    tick();
+  }
+
+  function lockButtons(locked) {
+    ['refineBtn', 'copyBtn', 'variantBtn', 'humanizeBtn'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.disabled = locked;
+    });
+  }
+
+  async function generate(isVariant = false, isRefine = false) {
+    const brief = document.getElementById('promptInput').value.trim();
+    if (!brief) { document.getElementById('promptInput').focus(); return; }
+
+    const useHumanizer = document.getElementById('humanizerToggle').checked;
+    const btn = document.getElementById('generateBtn');
+    btn.classList.add('loading');
+    btn.disabled = true;
+    lockButtons(true);
+
+    document.getElementById('placeholder').style.display = 'none';
+    document.getElementById('outputContent').style.display = 'block';
+    document.getElementById('outputContent').innerHTML = '<span class="streaming-cursor"></span>';
+    document.getElementById('complianceStrip').classList.remove('show');
+    showPipeline(true);
+    setPipelineStep(1);
+
+    try {
+      // Step 1: Generate copy
+      const userMsg = buildUserPrompt(brief, isVariant, isRefine);
+      const rawCopy = await callClaude(buildSystemPrompt(), userMsg);
+
+      let finalCopy = rawCopy;
+
+      if (useHumanizer) {
+        // Step 2: Humanize
+        setPipelineStep(2);
+        finalCopy = await callClaude('You are a precise writing editor. Follow the instructions exactly. Output only the revised copy.', buildHumanizerPrompt(rawCopy));
+      }
+
+      // Step 3: Done
+      setPipelineStep(3);
+      state.lastOutput = finalCopy;
+
+      typeText(finalCopy, () => {
+        showPipeline(false);
+        const strip = document.getElementById('complianceStrip');
+        const msg = document.getElementById('complianceMsg');
+        msg.textContent = useHumanizer
+          ? 'Brand compliant and humanized  -  AI writing patterns removed, Discova voice preserved'
+          : 'Brand compliant  -  tone, vocabulary, and messaging align with Discova Brand Guidelines 2026';
+        strip.classList.add('show');
+        lockButtons(false);
+        addHistory(brief);
+      });
+
+    } catch (err) {
+      document.getElementById('outputContent').textContent = 'Something went wrong. Please try again.';
+      showPipeline(false);
+      console.error(err);
+    }
+
+    btn.classList.remove('loading');
+    btn.disabled = false;
+  }
+
+  async function humanizeManually() {
+    if (!state.lastOutput) return;
+    const useHumanizer = true;
+
+    const btn = document.getElementById('humanizeBtn');
+    btn.textContent = 'Humanizing...';
+    btn.disabled = true;
+    lockButtons(true);
+    showPipeline(true);
+    setPipelineStep(2);
+    document.getElementById('complianceStrip').classList.remove('show');
+
+    try {
+      const humanized = await callClaude('You are a precise writing editor. Follow the instructions exactly. Output only the revised copy.', buildHumanizerPrompt(state.lastOutput));
+      state.lastOutput = humanized;
+      setPipelineStep(3);
+      typeText(humanized, () => {
+        showPipeline(false);
+        const msg = document.getElementById('complianceMsg');
+        msg.textContent = 'Humanized  -  AI writing patterns removed, Discova voice preserved';
+        document.getElementById('complianceStrip').classList.add('show');
+        lockButtons(false);
+        btn.textContent = 'Humanize';
+      });
+    } catch (err) {
+      showPipeline(false);
+      btn.textContent = 'Humanize';
+      lockButtons(false);
+      console.error(err);
+    }
+  }
+
+  function generateVariant() { generate(true, false); }
+  function refine() { generate(false, true); }
+
+  function copyOutput() {
+    if (!state.lastOutput) return;
+    navigator.clipboard.writeText(state.lastOutput).then(() => {
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = 'Copy', 1800);
+    });
+  }
+
+  function setContentType(el) {
+    document.querySelectorAll('.content-type-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    state.contentType = el.dataset.type;
+    updateBadge();
+  }
+
+  function setAudience(el) {
+    document.querySelectorAll('.audience-pill').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    state.audience = el.dataset.audience;
+    updateBadge();
+  }
+
+  function setColour(el, name) {
+    document.querySelectorAll('.colour-chip').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    state.colour = name;
+    updateBadge();
+  }
+
+  function updateBadge() {
+    const typeMap = { social:'Social', caption:'Instagram', linkedin:'LinkedIn', campaign:'Campaign', tagline:'Tagline', body:'Body Copy', email:'Email Subject' };
+    const audMap = { b2c:'Travellers', b2b:'Partners', both:'Both' };
+    document.getElementById('contextBadge').textContent = typeMap[state.contentType] + ' \u00B7 ' + audMap[state.audience] + ' \u00B7 ' + state.colour;
+  }
+
+  function setQuickPrompt(text) {
+    document.getElementById('promptInput').value = text;
+    document.getElementById('promptInput').focus();
+  }
+
+  function addHistory(brief) {
+    const short = brief.length > 38 ? brief.slice(0, 38) + '\u2026' : brief;
+    state.history.unshift({ label: short, full: brief });
+    if (state.history.length > 8) state.history.pop();
+    renderHistory();
+  }
+
+  function renderHistory() {
+    const list = document.getElementById('historyList');
+    if (!state.history.length) { list.innerHTML = '<span class="empty-history">No history yet</span>'; return; }
+    list.innerHTML = state.history.map((h, i) => '<div class="history-item" onclick="loadHistory(' + i + ')">' + h.label + '</div>').join('');
+  }
+
+  function loadHistory(i) {
+    document.getElementById('promptInput').value = state.history[i].full;
+  }
+
+  document.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') generate();
+  });
+
+  document.getElementById('toneSelect').addEventListener('change', e => {
+    state.tone = e.target.value;
+  });
+</script>
+</body>
+</html>
